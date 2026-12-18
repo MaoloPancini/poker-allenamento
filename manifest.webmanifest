@@ -1,0 +1,17 @@
+{
+  "name": "Poker Allenamento",
+  "short_name": "Poker",
+  "description": "Allenati a Texas Hold'em e poker italiano contro il computer. Niente soldi veri.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E2A20",
+  "theme_color": "#0E2A20",
+  "icons": [
+    { "src": "icone/icona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone/icona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
