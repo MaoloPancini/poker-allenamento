@@ -17,6 +17,37 @@
 </head>
 <body>
 <div id="app"></div>
+<script>
+// Se qualcosa va storto all'avvio, mai una schermata vuota: un messaggio e un pulsante per ripartire.
+(function () {
+  var shown = false;
+  function aiuto(msg) {
+    if (shown) return;
+    shown = true;
+    var d = document.createElement("div");
+    d.style.cssText = "position:fixed;inset:0;z-index:99;background:#0E2A20;color:#fff;font:17px -apple-system,sans-serif;"
+      + "padding:calc(env(safe-area-inset-top) + 40px) 24px 24px;box-sizing:border-box";
+    d.innerHTML = "<h2 style='margin-top:0'>Poker Allenamento</h2><p>L'app non è partita bene.</p>"
+      + "<p style='color:#aaa;font-size:13px'></p>"
+      + "<button id='rip1' style='font:inherit;font-weight:600;width:100%;min-height:50px;border-radius:12px;border:0;background:#F2C14E;margin-top:12px'>Riprova</button>"
+      + "<button id='rip2' style='font:inherit;width:100%;min-height:50px;border-radius:12px;border:1px solid #3F7A60;background:#24493A;color:#fff;margin-top:10px'>Ricomincia da capo (la partita in corso si perde)</button>";
+    d.querySelector("p+p").textContent = msg || "";
+    document.body.appendChild(d);
+    document.getElementById("rip1").onclick = function () { location.reload(); };
+    document.getElementById("rip2").onclick = function () {
+      try { localStorage.removeItem("poker.game"); } catch (e) {}
+      location.reload();
+    };
+  }
+  window.mostraAiuto = aiuto;
+  window.addEventListener("error", function (e) {
+    if (!document.getElementById("app").children.length) aiuto(e.message);
+  });
+  window.addEventListener("load", function () {
+    setTimeout(function () { if (!document.getElementById("app").children.length) aiuto("Nessuna schermata caricata."); }, 1500);
+  });
+})();
+</script>
 <script src="engine.js"></script>
 <script src="app.js"></script>
 </body>

@@ -820,9 +820,13 @@
   // ---------- avvio ----------
   // Se c'era una partita in corso (iPhone chiude le app in background), riparte da lì.
   const saved = loadJSON("poker.game");
-  if (saved && saved.players) {
-    try { resumeGame(P.Game.restore(saved)); } catch (e) { showMenu(); }
-  } else showMenu();
+  try {
+    if (saved && saved.players) {
+      try { resumeGame(P.Game.restore(saved)); } catch (e) { localStorage.removeItem("poker.game"); showMenu(); }
+    } else showMenu();
+  } catch (e) {
+    if (window.mostraAiuto) window.mostraAiuto(e.message);
+  }
 
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
